@@ -1,0 +1,29 @@
+class Solution {
+    /**
+     * @param {number[]} nums
+     * @return {number}
+     */
+    longestConsecutive(nums) {
+        let set = new Set(nums);
+
+        let longest = 0;
+        let start = [];
+
+        set.forEach(e =>{
+            console.log(e);
+            if(!set.has(e-1) && set.has(e+1)) start.push(e);
+        })
+        console.log(start)
+
+        start.forEach(e => {
+            for(let i=1; true; i++){
+                if (set.has(e+i)) {
+                    if(longest < i+1) longest = i+1;
+                } else break;  
+            }
+        })
+
+        return longest;
+
+    }
+}

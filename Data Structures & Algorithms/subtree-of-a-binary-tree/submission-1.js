@@ -1,0 +1,35 @@
+/**
+ * Definition for a binary tree node.
+ * class TreeNode {
+ *     constructor(val = 0, left = null, right = null) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+
+class Solution {
+    /**
+     * @param {TreeNode} root
+     * @param {TreeNode} subRoot
+     * @return {boolean}
+     */
+    isSubtree(p, q) {
+        if(!p && !q) return true;
+
+        if ( this.isSameTree(p, q) ) return true;
+
+        return !(!(p.left && this.isSubtree(p.left, q)) || (p.right && this.isSubtree(p.right, q)));
+    }
+
+     isSameTree(p, q) {
+        if(!p && !q) return true;
+        if((!p || !q) || p.val !=q.val ) return false;
+        
+        return (
+            this.isSameTree(p.left, q.left) &&
+            this.isSameTree(p.right, q.right) 
+        )
+    }
+}
